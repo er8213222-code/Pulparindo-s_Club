@@ -1,0 +1,67 @@
+{
+  "title": "Pulparindo's Club — Lista musical",
+  "note": "Orden y créditos de intérpretes según los nombres de los archivos proporcionados. Los créditos completos de composición, producción y sello deben confirmarse con sus titulares.",
+  "tracks": [
+    {
+      "order": 1,
+      "title": "FRANCIA",
+      "artists": [
+        "Tito Double P"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Cansada",
+      "artists": [
+        "Víctor Mendívil",
+        "Victoria Mendívil"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "4x4",
+      "artists": [
+        "Omar Camacho",
+        "Ángel Almaguer",
+        "Víctor Mendívil",
+        "$HUPE"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "El Lokerón",
+      "artists": [
+        "Tito Double P"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Suzuki",
+      "artists": [
+        "Fuerza Regida"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Madres Buscadoras",
+      "artists": [
+        "Víctor Mendiablo"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "2+2 (Dos Más Dos)",
+      "artists": [
+        "Omar Camacho",
+        "Víctor Mendívil"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "GOET",
+      "artists": [
+        "Víctor Mendívil"
+      ]
+    }
+  ]
+}
