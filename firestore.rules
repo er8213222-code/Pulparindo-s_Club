@@ -5,16 +5,12 @@ service cloud.firestore {
       return request.auth != null
         && request.auth.uid == "fCGnabieaWULCia2JfpoqWzowVQ2";
     }
-
-    function signedIn() {
-      return request.auth != null;
-    }
+    function signedIn() { return request.auth != null; }
 
     match /productos/{productId} {
       allow read: if true;
       allow create, update, delete: if isAdmin();
     }
-
     match /clientes/{clientId} {
       allow create: if signedIn()
         && request.auth.uid == clientId
@@ -30,35 +26,45 @@ service cloud.firestore {
       allow read: if isAdmin() || (signedIn() && request.auth.uid == clientId);
       allow update, delete: if isAdmin();
     }
-
     match /ventas/{saleId} {
-      allow read: if isAdmin()
-        || (signedIn() && resource.data.clienteUid == request.auth.uid);
+      allow read: if isAdmin() || (signedIn() && resource.data.clienteUid == request.auth.uid);
       allow create, update, delete: if isAdmin();
     }
-
-    match /deudas/{debtId} {
-      allow read, create, update, delete: if isAdmin();
-    }
-
+    match /deudas/{debtId} { allow read, create, update, delete: if isAdmin(); }
     match /sugerencias/{suggestionId} {
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(["idea", "cliente", "clienteUid", "estado", "creadoEn"])
         && request.resource.data.clienteUid == request.auth.uid
-        && request.resource.data.idea is string
-        && request.resource.data.idea.size() > 0
+        && request.resource.data.idea is string && request.resource.data.idea.size() > 0
         && request.resource.data.idea.size() <= 60
-        && request.resource.data.cliente is string
-        && request.resource.data.cliente.size() <= 20
-        && request.resource.data.estado == "nueva"
-        && request.resource.data.creadoEn == request.time;
-      allow read: if isAdmin()
-        || (signedIn() && resource.data.clienteUid == request.auth.uid);
+        && request.resource.data.cliente is string && request.resource.data.cliente.size() <= 20
+        && request.resource.data.estado == "nueva" && request.resource.data.creadoEn == request.time;
+      allow read: if isAdmin() || (signedIn() && resource.data.clienteUid == request.auth.uid);
       allow update, delete: if isAdmin();
     }
-
-    match /{document=**} {
-      allow read, write: if false;
+    match /ideas/{ideaId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(["nombre","idea","estado","uid","creadoEn"])
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() >= 2 && request.resource.data.nombre.size() <= 24
+        && request.resource.data.idea is string && request.resource.data.idea.size() >= 2 && request.resource.data.idea.size() <= 65
+        && request.resource.data.estado == "pendiente"
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.creadoEn == request.time;
+      allow update, delete: if isAdmin();
     }
+    match /ideasVotos/{voteId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(["ideaId","uid","nombre","creadoEn"])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.ideaId is string
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() <= 24
+        && request.resource.data.creadoEn == request.time
+        && !exists(/databases/$(database)/documents/ideasVotos/$(request.resource.data.ideaId + "_" + request.auth.uid));
+      allow update, delete: if isAdmin();
+    }
+    match /{document=**} { allow read, write: if false; }
   }
 }
