@@ -2,101 +2,69 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffd21c">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Dulzmo's Club">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icon.svg">
-<meta name="description" content="Dulzmo's Club: tu espacio personal para seguir tus compras y novedades.">
-<title>Dulzmo's Club</title>
+<meta name="theme-color" content="#ffd21c"><meta name="description" content="Centro de ideas: propone, vota y descubre los dulces que llegan gracias a ustedes.">
+<meta name="theme-color" content="#ffd21c"><title>Centro de Ideas | Dulzmo's Club</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=admin-eye-20261126">
+<style>
+:root{--y:#ffd21c;--r:#e52a32;--g:#16884b;--ink:#24150d;--cream:#fffaf0;--muted:#765d45;--line:#ead27a}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,sans-serif}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}.welcome{position:fixed;inset:0;z-index:20;background:linear-gradient(145deg,#e52a32 0%,#a91620 100%);display:grid;place-items:center;padding:22px}.welcome-box{width:min(520px,100%);text-align:center;background:#ffd21c;border:6px solid #fff0b0;border-radius:28px;padding:35px 22px;box-shadow:0 10px 0 #68131a}.welcome-box .brand{font-size:20px}.welcome-box h1{font:800 clamp(42px,10vw,66px)/.95 "Baloo 2";color:#e52a32;margin:18px 0 8px;text-shadow:2px 3px #fff}.welcome-box p{font-weight:800;color:#24150d}.enter-btn{margin-top:14px;background:#24150d;color:#ffd21c;border:0;border-radius:30px;padding:15px 35px;font:1000 16px Nunito;box-shadow:0 5px 0 #8b1b20}.admin-secret{background:transparent!important;color:#a98c48!important;padding:4px 7px!important;font-size:10px!important;opacity:.55}.top{position:sticky;top:0;z-index:5;background:var(--y);border-bottom:3px solid var(--ink);padding:12px max(16px,calc((100% - 1000px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font:800 19px 'Baloo 2';color:var(--r)}.brand b{color:var(--ink)}.top button,.btn{border:0;border-radius:24px;padding:10px 16px;font-size:11px;font-weight:1000}.top button{background:var(--ink);color:var(--y)}main{max-width:1000px;margin:auto;padding:25px 17px 50px}.hero{background:var(--r);color:white;padding:30px 25px;border:5px solid #fff0b0;border-radius:26px;box-shadow:0 7px 0 #9d1c25;text-align:center}.eyebrow{font-size:10px;font-weight:1000;letter-spacing:.16em;color:var(--r)}.hero .eyebrow{color:#ffe9a0}.hero h1{font:800 clamp(38px,9vw,65px)/.9 'Baloo 2';margin:10px 0;color:var(--y);text-shadow:3px 4px #851821}.hero p{margin:8px auto 0;max-width:550px;font-weight:800;font-size:13px;color:#fff5d1}.music{margin:18px auto 0;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.music button{background:var(--y);color:var(--ink);border:0;border-radius:22px;padding:9px 15px;font-weight:1000;font-size:11px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}.card{background:white;border:2px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 4px 0 #eadb9e}.card h2{font:800 25px 'Baloo 2';margin:0 0 5px}.muted{color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 12px}.form{display:flex;gap:8px}.form input,.admin input{min-width:0;flex:1;padding:12px;border:2px solid var(--line);border-radius:11px;background:#fff;font:700 13px Nunito}.btn{background:var(--r);color:white;white-space:nowrap}.btn.dark{background:var(--ink);color:var(--y)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0 10px}.tab{border:1px solid #d8c36c;background:#fff0a6;border-radius:22px;padding:9px 14px;font-size:11px;font-weight:1000}.tab.active{background:var(--r);color:white;border-color:var(--r)}.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.idea{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fffdf6}.idea-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.idea strong{font:800 17px 'Baloo 2'}.pill{font-size:9px;font-weight:1000;padding:5px 8px;border-radius:20px;background:#eee}.pill.ok{background:#d9f0b9;color:#176b3c}.pill.wait{background:#fff0a6;color:#815b00}.by{font-size:10px;color:var(--muted);margin:3px 0 10px}.vote{background:var(--ink);color:var(--y);border:0;border-radius:20px;padding:7px 12px;font-size:10px;font-weight:1000}.vote:disabled{opacity:.5}.count{font-size:11px;font-weight:1000;color:var(--r)}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.product{background:#fff5c7;border:1px solid var(--line);padding:12px;border-radius:13px}.product b{display:block;font:800 16px 'Baloo 2'}.product small{color:var(--g);font-weight:1000}.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px;background:#fff;border:1px dashed var(--line);border-radius:14px}.admin{margin-top:18px;border:2px dashed #d5bd58;border-radius:17px;padding:15px;background:#fff8d8}.admin h2{font:800 22px 'Baloo 2';margin:0}.admin form{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.admin input{flex:1 1 140px}.admin-list{display:grid;gap:7px}.admin-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px;background:white;border:1px solid var(--line);border-radius:10px;font-size:11px}.admin-row button{border:0;border-radius:15px;padding:7px 10px;background:var(--g);color:white;font-weight:900;font-size:10px}.admin-row button.reject{background:var(--r)}footer{text-align:center;padding:24px;color:var(--muted);font-size:10px;font-weight:900}@media(max-width:650px){.grid{grid-template-columns:1fr}.ideas{grid-template-columns:1fr}.products{grid-template-columns:repeat(2,1fr)}.form{display:grid}.form .btn{width:100%}.hero{padding:25px 15px}.top{padding:10px 13px}.brand{font-size:15px}}
+</style>
 </head>
 <body>
-<div id="entry" class="entry">
-  <div class="entry-card">
-    <div class="brand-mark">D<span>✦</span></div>
-    <span class="eyebrow">BIENVENIDO A TU CLUB</span>
-    <h1>DULZMO'S<br><em>CLUB</em></h1>
-    <p>Un espacio hecho para los que disfrutan cada dulce.</p>
-    <form id="registerForm" class="register-form">
-      <label for="nicknameInput">¿Cómo te llamas o qué apodo usas?</label>
-      <input id="nicknameInput" maxlength="20" autocomplete="nickname" placeholder="Escribe tu nombre o apodo" required>
-      <label for="classroomInput">¿En qué salón estás?</label>
-      <input id="classroomInput" maxlength="12" placeholder="Ej. 2°G" required>
-      <button class="btn btn-dark" type="submit">ENTRAR A MI ESPACIO <span>→</span></button>
-    </form>
-    <small>USA SOLO TU NOMBRE O UN APODO. NO ESCRIBAS DATOS PERSONALES.</small>
-    <p id="registerMessage" class="form-message" aria-live="polite"></p>
-  </div>
-</div>
-<header class="topbar">
-  <a class="brand" href="#personal"><span class="brand-icon">D</span> DULZMO'S <b>CLUB</b></a>
-  <div class="top-actions"><span id="headerName" class="header-name"></span><button id="changeUser" class="text-button">Cambiar perfil</button></div>
-</header>
-<main class="wrap">
-  <section id="personal" class="personal">
-    <div class="welcome-line"><span class="eyebrow">TU ESPACIO PERSONAL</span><span class="member-pill">MIEMBRO DULZMO'S</span></div>
-    <h2>¡Qué onda, <em id="welcomeName">miembro</em>!</h2>
-    <p class="intro">Este es tu espacio dentro de Dulzmo's Club. Aquí podrás consultar tu actividad y las compras que el administrador haya registrado a tu nombre.</p>
-    <div class="profile-card">
-      <div class="profile-avatar" id="avatarLetter">D</div>
-      <div class="profile-copy"><span class="eyebrow">TU PERFIL</span><h3 id="profileName">Miembro</h3><p>Tu perfil está identificado con tu nombre o apodo y tu salón validado.</p><b id="clientStatus">PENDIENTE DE REVISIÓN</b><p id="clientClass">Salón por verificar</p></div>
-      <button id="editName" class="outline-button">Editar nombre</button>
-    </div>
-    <div class="stats-grid">
-      <article class="stat-card"><span class="stat-symbol">✦</span><b id="purchaseStat">0</b><small>COMPRAS REGISTRADAS</small></article>
-      <article class="stat-card"><span class="stat-symbol">↗</span><b id="streakStat">0</b><small>RACHA ACTUAL</small></article>
-      <article class="stat-card"><span class="stat-symbol">◎</span><b id="pointsStat">—</b><small>PUNTOS</small></article>
-    </div>
-    <section class="activity-card">
-      <div><span class="eyebrow">TU ACTIVIDAD</span><h3>Tu historial está por comenzar</h3><p id="activityMessage">Cuando el administrador registre una compra con tu nombre o apodo, podrá aparecer aquí. Por ahora, este perfil solo queda guardado en este dispositivo.</p></div>
-      <div class="activity-stamp">D<span>✦</span></div><div id="clientPurchases" class="admin-list">Todavía no hay compras registradas.</div><div id="mySuggestions" class="admin-list">Aún no has enviado sugerencias.</div>
-    </section>
-    <section class="suggestion-card">
-      <div class="suggestion-heading"><span class="eyebrow">TÚ TAMBIÉN DECIDES</span><span class="suggestion-icon">✦</span></div>
-      <h3>¿Qué dulce te gustaría ver mañana?</h3>
-      <p>Tu idea puede convertirse en el próximo dulce de Dulzmo's Club. Escríbenos tu sugerencia.</p>
-      <form id="suggestionForm" class="suggestion-form">
-        <label for="suggestionInput">Mi sugerencia</label>
-        <input id="suggestionInput" maxlength="60" placeholder="Ej. gomitas enchiladas" required>
-        <button class="btn btn-red" type="submit">ENVIAR SUGERENCIA →</button>
-      </form>
-      <p id="suggestionMessage" class="suggestion-message" aria-live="polite">Las sugerencias se revisan desde administración.</p>
-    </section>
-    <div class="notice"><b>Un detalle importante</b><p>Registrarte no significa que hayas comprado ni suma puntos automáticamente. Las compras y cualquier recompensa se validan desde administración.</p></div>
-  </section>
-  <footer><b>DULZMO'S CLUB</b><span>UN CLUB. MUCHOS DULCES.</span><span>Perfil local · Solo nombre o apodo</span></footer>
+<section id="welcome" class="welcome"><div class="welcome-box"><div class="brand">DULZMO'S <b>CLUB</b></div><h1>¡QUÉ BUENO QUE VINISTE!</h1><p>Este es el Centro de Ideas de Dulzmo's Club. Sugiere dulces, vota y descubre cuáles llegan.</p><button id="enterBtn" class="enter-btn">ENTRAR →</button><p id="welcomeMsg" style="font-size:10px;margin:12px 0 0"></p></div></section>
+<header class="top"><div class="brand">DULZMO'S <b>CLUB</b></div><span style="font:800 10px Nunito;color:#6b4d12">CENTRO DE IDEAS</span></header>
+<main>
+<section class="hero"><span class="eyebrow">DULZMO’S CLUB · COMUNIDAD</span><h1>CENTRO DE IDEAS</h1><p>Propón dulces, vota por tus favoritos y descubre cuáles llegaron gracias a ustedes.</p><div class="music"><b id="songTitle">Música de Dulzmo’s Club</b><button id="prevSong" type="button">ANTERIOR</button><button id="nextSong" type="button">SIGUIENTE</button><audio id="music" controls preload="none" style="width:min(360px,100%)"></audio><small id="musicStatus" style="color:#fff5d1">La música empieza al entrar al club.</small></div></section>
+<section class="grid">
+<article class="card"><span class="eyebrow">💡 COMPARTE UNA IDEA</span><h2>¿Qué dulce quieres?</h2><p class="muted">Escribe tu nombre o apodo y el dulce que te gustaría ver.</p><form id="ideaForm" class="form"><input id="nickname" maxlength="24" placeholder="Tu nombre o apodo" required><input id="ideaText" maxlength="65" placeholder="Ej. gomitas enchiladas" required><button class="btn" type="submit">ENVIAR IDEA →</button></form><p id="ideaMsg" class="muted" aria-live="polite" style="margin-top:9px"></p></article>
+<article class="card"><span class="eyebrow">🏆 IDEAS QUE LLEGARON</span><h2>Ya están aquí</h2><p class="muted">Productos que el administrador ya consiguió. Algunos nacieron de sus sugerencias y otros son nuevas sorpresas.</p><div id="products" class="products"><div class="empty">Cargando dulces…</div></div></article>
+</section>
+<div class="tabs"><button class="tab active" data-filter="all">Todas las ideas</button><button class="tab" data-filter="approved">Aprobadas</button><button class="tab" data-filter="pending">En revisión</button><button class="tab" data-filter="voting">Para votar</button></div>
+<section id="ideas" class="ideas"><div class="empty">Conectando con el Centro de Ideas…</div></section>
+<section id="adminPanel" class="admin hidden"><h2>Panel de administración</h2><p class="muted">Aprueba ideas, pásalas a votación y registra los dulces que ya compraste.</p><div id="adminIdeas" class="admin-list"></div><h3 style="font:800 18px 'Baloo 2';margin:18px 0 4px">Agregar dulce comprado</h3><form id="productForm"><input id="newProduct" maxlength="60" placeholder="Nombre del dulce" required><input id="productNote" maxlength="80" placeholder="Nota opcional: sugerido por clientes"><button class="btn dark" type="submit">PUBLICAR DULCE +</button></form><button id="logout" class="btn dark">CERRAR SESIÓN ADMIN</button><p id="adminMsg" class="muted"></p></section>
 </main>
-<button id="adminOpen" class="admin-eye" type="button" aria-label="Abrir administración" title="Administración" onclick="document.getElementById('adminModal').classList.remove('hidden')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
-<div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
- <div class="modal-card">
-  <button id="adminClose" class="modal-close" aria-label="Cerrar">×</button>
-  <span class="eyebrow">ACCESO PRIVADO</span><h2 id="adminTitle">Administración</h2>
-  <form id="loginForm">
-   <label>Correo del administrador<input id="email" type="email" autocomplete="username" required></label>
-   <label>Contraseña<input id="password" type="password" autocomplete="current-password" required></label>
-   <button class="btn btn-dark full" type="submit">INICIAR SESIÓN</button>
-  </form>
-  <p id="loginMessage" class="form-message" aria-live="polite"></p>
-  <div id="adminPanel" class="hidden">
-   <div class="admin-heading"><b>Panel activo</b><button id="logoutButton" class="text-button">Cerrar sesión</button></div>
-   <div class="admin-tabs"><button class="tab active" data-tab="products">Dulces</button><button class="tab" data-tab="clients">Clientes</button><button class="tab" data-tab="sales">Ventas</button><button class="tab" data-tab="debts">Deudas</button><button class="tab" data-tab="suggestions">Ideas</button></div>
-   <section id="tab-products" class="admin-tab"><h3>Inventario de dulces</h3><form id="productForm"><label>Nombre<input id="productName" maxlength="60" required></label><div class="form-row"><label>Precio ($)<input id="productPrice" type="number" min=".01" step=".01" required></label><label>Existencias<input id="productStock" type="number" min="0" step="1" required></label></div><button class="btn btn-red full" type="submit">AGREGAR DULCE</button></form><div id="productsList" class="admin-list"></div></section>
-   <section id="tab-clients" class="admin-tab hidden"><h3>Registros por revisar</h3><p class="admin-hint">Verifica personalmente el nombre y salón antes de aprobar.</p><div id="pendingClients" class="admin-list">No hay registros pendientes.</div></section>
-   <section id="tab-sales" class="admin-tab hidden"><h3>Registrar compra</h3><form id="saleForm"><label>Dulce<select id="saleProduct" required><option value="">Agrega dulces primero</option></select></label><div class="form-row"><label>Cantidad<input id="saleQty" type="number" min="1" step="1" value="1" required></label><label>Cliente aprobado<select id="saleClient" required><option value="">Selecciona un cliente</option></select></label></div><div class="total-line">Total <b id="saleTotal">$0.00</b></div><label>Pago<select id="salePayment"><option value="pagado">Pagado</option><option value="fiado">Quedó a deber</option></select></label><button class="btn btn-red full" type="submit">CONFIRMAR COMPRA</button></form><div class="admin-list"><h4>Ventas recientes</h4><div id="salesList">Aún no hay ventas.</div></div></section>
-   <section id="tab-suggestions" class="admin-tab hidden"><h3>Sugerencias de clientes</h3><p class="admin-hint">Ideas que los clientes enviaron desde su perfil.</p><div id="suggestionsList" class="admin-list">Aún no hay sugerencias.</div></section>
-   <section id="tab-debts" class="admin-tab hidden"><h3>Deudas y abonos</h3><form id="debtForm"><label>Quién debe<input id="debtPerson" maxlength="30" required></label><label>Concepto<input id="debtConcept" maxlength="80" required></label><label>Cantidad ($)<input id="debtAmount" type="number" min=".01" step=".01" required></label><button class="btn btn-red full" type="submit">REGISTRAR DEUDA</button></form><div class="debt-summary"><span>Total pendiente</span><b id="debtTotal">$0.00</b></div><div id="debtsList" class="admin-list">No hay deudas.</div></section>
-  </div>
- </div>
-</div>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("No se pudo activar el modo app:", error)));
-}
+<footer>DULZMO'S CLUB · LAS IDEAS DE USTEDES TAMBIÉN CUENTAN · Créditos de intérpretes: Víctor Mendívil, Tito Double P, Fuerza Regida, Omar Camacho, Ángel Almaguer, Victoria Mendívil y colaboradores. <button id="adminOpen" class="admin-secret" aria-label="Acceso privado">·</button></footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,signInAnonymously,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,addDoc,onSnapshot,query,orderBy,serverTimestamp,doc,setDoc,getDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);let user=null,isAdmin=false,ideas=[],votes=new Set(),products=[],filter="all";
+const ADMIN_UID="fCGnabieaWULCia2JfpoqWzowVQ2";
+const clean=s=>String(s||"").trim().replace(/[<>]/g,"").slice(0,65);
+function msg(id,t){$(id).textContent=t}
+async function boot(){try{await signInAnonymously(auth)}catch(e){msg("ideaMsg","No se pudo conectar. Revisa la conexión.")}}
+onAuthStateChanged(auth,u=>{user=u;if(u&&u.uid===ADMIN_UID){isAdmin=true;$("adminPanel").classList.remove("hidden")}});
+const playlist=[
+{title:"FRANCIA",artist:"Tito Double P",file:"FRANCIA - Tito Double P (Lyric Video)"},
+{title:"Cansada",artist:"Víctor Mendívil & Victoria Mendívil",file:"Victor Mendivil, Victoria Mendivil - Cansada (Visualizer)"},
+{title:"4x4",artist:"Omar Camacho, Ángel Almaguer, Víctor Mendívil y $HUPE",file:"4x4 - Omar Camacho, Angel Almaguer, Victor Mendivil y $HUPE (Visualizer oficial)"},
+{title:"El Lokerón",artist:"Tito Double P",file:"El Lokeron (Video Oficial) - Tito Double P"},
+{title:"Suzuki",artist:"Fuerza Regida",file:"Fuerza Regida - Suzuki (Lyrics Letra)"},
+{title:"Madres Buscadoras",artist:"Víctor Mendiablo",file:"Madres Buscadoras-victor mendiablo"},
+{title:"2+2 (Dos Más Dos)",artist:"Omar Camacho & Víctor Mendívil",file:"Omar Camacho, Victor Mendivil - 2+2 (Dos Más Dos)"},
+{title:"GOET",artist:"Víctor Mendívil",file:"VICTOR MENDIVIL - GOET (VISUALIZER)"}
+];
+let songIndex=0;
+function playSong(i){songIndex=(i+playlist.length)%playlist.length;const t=playlist[songIndex];$("songTitle").textContent=t.title+" · "+t.artist;$("music").src=encodeURI(t.file);$("musicStatus").textContent="Pista "+(songIndex+1)+" de "+playlist.length;const p=$("music").play();if(p)p.catch(()=>{$("musicStatus").textContent="Toca reproducir en el control para escuchar esta pista."})}
+$("prevSong").onclick=()=>playSong(songIndex-1);
+$("nextSong").onclick=()=>playSong(songIndex+1);
+$("music").addEventListener("ended",()=>playSong(songIndex+1));
+$("enterBtn").onclick=()=>{$("welcome").classList.add("hidden");playSong(0)};
+$("ideaForm").onsubmit=async e=>{e.preventDefault();const name=clean($("nickname").value),idea=clean($("ideaText").value);if(name.length<2||idea.length<2){msg("ideaMsg","Escribe un nombre o apodo y una idea.");return}try{await addDoc(collection(db,"ideas"),{nombre:name,idea,estado:"pendiente",uid:user.uid,creadoEn:serverTimestamp()});$("ideaText").value="";msg("ideaMsg","¡Idea enviada! Ya aparece en el centro para que todos la vean.")}catch(err){msg("ideaMsg","No se pudo enviar. Publica las reglas de Firestore actualizadas y vuelve a intentar.")}};
+function renderIdeas(){const box=$("ideas");box.replaceChildren();let list=ideas.filter(x=>filter==="all"||filter==="approved"&&x.estado==="aprobada"||filter==="pending"&&x.estado==="pendiente"||filter==="voting"&&x.estado==="votacion");if(!list.length){box.innerHTML='<div class="empty">Todavía no hay ideas en esta sección. ¡Sé el primero en proponer una!</div>';return}list.sort((a,b)=>(b.votos||0)-(a.votos||0));list.forEach(x=>{const el=document.createElement("article");el.className="idea";const top=document.createElement("div");top.className="idea-top";const title=document.createElement("strong");title.textContent=x.idea;const pill=document.createElement("span");pill.className="pill "+(x.estado==="aprobada"?"ok":"wait");pill.textContent=x.estado==="aprobada"?"APROBADA":x.estado==="votacion"?"EN VOTACIÓN":"EN REVISIÓN";top.append(title,pill);const by=document.createElement("p");by.className="by";by.textContent="Sugerido por "+x.nombre;const foot=document.createElement("div");foot.className="idea-top";const count=document.createElement("span");count.className="count";count.textContent=(x.votos||0)+" votos";foot.append(count);if(x.estado==="votacion"){const b=document.createElement("button");b.className="vote";b.textContent=votes.has(x.id)?"VOTO REGISTRADO":"VOTAR";b.disabled=votes.has(x.id);b.onclick=()=>vote(x);foot.append(b)}el.append(top,by,foot);box.append(el)})}
+async function vote(x){if(!user)return;try{const id=x.id+"_"+user.uid;const ref=doc(db,"ideasVotos",id);const snap=await getDoc(ref);if(snap.exists()){votes.add(x.id);renderIdeas();return}await setDoc(ref,{ideaId:x.id,uid:user.uid,nombre:localStorage.getItem("ideasNick")||"Cliente",creadoEn:serverTimestamp()});votes.add(x.id);renderIdeas()}catch(e){alert("No se pudo registrar el voto. Revisa las reglas de Firestore.")}}
+$("nickname").addEventListener("change",()=>localStorage.setItem("ideasNick",clean($("nickname").value)));
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;renderIdeas()});
+function renderAdmin(){const box=$("adminIdeas");box.replaceChildren();ideas.forEach(x=>{const row=document.createElement("div");row.className="admin-row";const text=document.createElement("span");text.textContent=x.idea+" · "+x.nombre+" · "+x.votos+" votos";const actions=document.createElement("span");for(const [label,state] of [["A votación","votacion"],["Aprobar","aprobada"],["Pendiente","pendiente"]]){const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{try{const {updateDoc}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");await updateDoc(doc(db,"ideas",x.id),{estado:state});msg("adminMsg","Estado actualizado.")}catch(e){msg("adminMsg","No se pudo actualizar.")}};actions.append(b)}row.append(text,actions);box.append(row)})}
+onSnapshot(query(collection(db,"ideas"),orderBy("creadoEn","desc")),snap=>{ideas=snap.docs.map(d=>({id:d.id,...d.data()}));renderIdeas();if(isAdmin)renderAdmin()},()=>msg("ideaMsg","No se pudieron cargar las ideas. Revisa las reglas de Firestore."));
+onSnapshot(collection(db,"ideasVotos"),snap=>{votes=new Set(snap.docs.filter(d=>d.data().uid===user?.uid).map(d=>d.data().ideaId));const counts={};snap.docs.forEach(d=>counts[d.data().ideaId]=(counts[d.data().ideaId]||0)+1);ideas=ideas.map(x=>({...x,votos:counts[x.id]||0}));renderIdeas();if(isAdmin)renderAdmin()});
+onSnapshot(collection(db,"ideasProductos"),snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.activo!==false);const box=$("products");box.replaceChildren();if(!products.length){box.innerHTML='<div class="empty">Pronto aparecerán los dulces que lleguen.</div>';return}products.forEach(p=>{const el=document.createElement("div");el.className="product";const b=document.createElement("b");b.textContent=p.nombre;const s=document.createElement("small");s.textContent="¡YA DISPONIBLE!";el.append(b,s);if(p.nota){const n=document.createElement("p");n.className="muted";n.textContent=p.nota;el.append(n)}box.append(el)})});
+$("adminOpen").onclick=async()=>{if(user?.uid===ADMIN_UID){isAdmin=true;$("adminPanel").classList.toggle("hidden");renderAdmin();return}const email=prompt("Correo de administrador");if(!email)return;const password=prompt("Contraseña de administrador");if(!password)return;try{const cred=await signInWithEmailAndPassword(auth,email,password);if(cred.user.uid!==ADMIN_UID){await signOut(auth);alert("Esta cuenta no tiene permiso de administración.");return}isAdmin=true;$("adminPanel").classList.remove("hidden");renderAdmin()}catch(e){alert("Acceso no autorizado.")}};
+$("productForm").onsubmit=async e=>{e.preventDefault();if(!isAdmin||user?.uid!==ADMIN_UID)return;const nombre=clean($("newProduct").value);const nota=clean($("productNote").value);if(!nombre)return;try{await addDoc(collection(db,"ideasProductos"),{nombre,nota,activo:true,existencias:0,creadoEn:serverTimestamp(),creadoPor:user.uid});$("productForm").reset();msg("adminMsg","Dulce publicado en la sección de productos.")}catch(e){msg("adminMsg","No se pudo publicar. Revisa permisos.")}};
+$("logout").onclick=async()=>{await signOut(auth);isAdmin=false;$("adminPanel").classList.add("hidden");await signInAnonymously(auth)};
+boot();
 </script>
-<script type="module" src="app.js"></script>
 </body></html>
