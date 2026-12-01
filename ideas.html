@@ -13,7 +13,7 @@
 <body>
 <header class="top"><div class="brand">PULPARINDO'S <b>CLUB</b></div><button id="adminOpen">ADMINISTRACIÓN</button></header>
 <main>
-<section class="hero"><span class="eyebrow">TU VOZ TAMBIÉN CUENTA</span><h1>CENTRO DE IDEAS</h1><p>Propón el próximo dulce, vota por tus favoritos y descubre cuáles llegaron gracias a ustedes.</p><div class="music"><button id="musicBtn">♫ ACTIVAR MÚSICA</button><span id="musicMsg" style="font-size:10px;color:#fff2c5">La música se activa al tocar el botón.</span></div></section>
+<section class="hero"><span class="eyebrow">TU VOZ TAMBIÉN CUENTA</span><h1>CENTRO DE IDEAS</h1><p>Propón el próximo dulce, vota por tus favoritos y descubre cuáles llegaron gracias a ustedes.</p><div class="music"><button id="musicBtn">♫ ACTIVAR MÚSICA</button><span id="musicMsg" style="font-size:10px;color:#fff2c5">Agrega tu canción original como audio.mp3 al repositorio para activar la música.</span></div></section>
 <section class="grid">
 <article class="card"><span class="eyebrow">💡 COMPARTE UNA IDEA</span><h2>¿Qué dulce quieres?</h2><p class="muted">Escribe tu nombre o apodo y el dulce que te gustaría ver.</p><form id="ideaForm" class="form"><input id="nickname" maxlength="24" placeholder="Tu nombre o apodo" required><input id="ideaText" maxlength="65" placeholder="Ej. gomitas enchiladas" required><button class="btn" type="submit">ENVIAR IDEA →</button></form><p id="ideaMsg" class="muted" aria-live="polite" style="margin-top:9px"></p></article>
 <article class="card"><span class="eyebrow">🏆 IDEAS QUE LLEGARON</span><h2>Ya están aquí</h2><p class="muted">Productos que el administrador ya consiguió. Algunos nacieron de sus sugerencias y otros son nuevas sorpresas.</p><div id="products" class="products"><div class="empty">Cargando dulces…</div></div></article>
@@ -36,7 +36,7 @@ const clean=s=>String(s||"").trim().replace(/[<>]/g,"").slice(0,65);
 function msg(id,t){$(id).textContent=t}
 async function boot(){try{await signInAnonymously(auth)}catch(e){msg("ideaMsg","No se pudo conectar. Revisa la conexión.")}}
 onAuthStateChanged(auth,u=>{user=u;if(u&&u.uid===ADMIN_UID){isAdmin=true;$("adminPanel").classList.remove("hidden")}});
-$("musicBtn").onclick=async()=>{try{await $("music").play();msg("musicMsg","Música activada · Pulsa otra vez para pausar.");$("musicBtn").textContent="♫ PAUSAR MÚSICA"}catch{msg("musicMsg","No se encontró audio.mp3 en el repositorio.")}};
+$("musicBtn").onclick=async()=>{try{await $("music").play();msg("musicMsg","Música activada · Pulsa otra vez para pausar.");$("musicBtn").textContent="♫ PAUSAR MÚSICA"}catch{msg("musicMsg","Falta subir audio.mp3 al repositorio.")}};
 $("music").onpause=()=>{$("musicBtn").textContent="♫ ACTIVAR MÚSICA"};
 $("musicBtn").addEventListener("click",()=>{if(!$("music").paused){$("music").pause()}});
 $("ideaForm").onsubmit=async e=>{e.preventDefault();const name=clean($("nickname").value),idea=clean($("ideaText").value);if(name.length<2||idea.length<2){msg("ideaMsg","Escribe un nombre o apodo y una idea.");return}try{await addDoc(collection(db,"ideas"),{nombre:name,idea,estado:"pendiente",uid:user.uid,creadoEn:serverTimestamp()});$("ideaText").value="";msg("ideaMsg","¡Idea enviada! Ya aparece en el centro para que todos la vean.")}catch(err){msg("ideaMsg","No se pudo enviar. Publica las reglas de Firestore actualizadas y vuelve a intentar.")}};
