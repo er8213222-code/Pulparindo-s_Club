@@ -14,7 +14,7 @@
 <section id="welcome" class="welcome"><div class="welcome-box"><div class="brand">DULZMO'S <b>CLUB</b></div><h1>¡QUÉ BUENO QUE VINISTE!</h1><p>Este es el Centro de Ideas de Dulzmo's Club. Sugiere dulces, vota y descubre cuáles llegan.</p><button id="enterBtn" class="enter-btn">ENTRAR →</button><p id="welcomeMsg" style="font-size:10px;margin:12px 0 0"></p></div></section>
 <header class="top"><div class="brand">DULZMO'S <b>CLUB</b></div><span style="font:800 10px Nunito;color:#6b4d12">CENTRO DE IDEAS</span></header>
 <main>
-<section class="hero"><span class="eyebrow">DULZMO’S CLUB · COMUNIDAD</span><h1>CENTRO DE IDEAS</h1><p>Propón dulces, vota por tus favoritos y descubre cuáles llegaron gracias a ustedes.</p><div class="music"><b id="songTitle">Música de Dulzmo’s Club</b><button id="prevSong" type="button">ANTERIOR</button><button id="nextSong" type="button">SIGUIENTE</button><audio id="music" controls preload="none" style="width:min(360px,100%)"></audio><small id="musicStatus" style="color:#fff5d1">La música empieza al entrar al club.</small></div></section>
+<section class="hero"><span class="eyebrow">DULZMO’S CLUB · COMUNIDAD</span><h1>CENTRO DE IDEAS</h1><p>Propón dulces, vota por tus favoritos y descubre cuáles llegaron gracias a ustedes.</p><div class="music"><b id="songTitle">Música de Dulzmo’s Club</b><button id="prevSong" type="button">ANTERIOR</button><button id="nextSong" type="button">SIGUIENTE</button><video id="music" controls playsinline preload="none" style="width:min(420px,100%);max-height:220px;border-radius:12px;background:#160d0a"></video><small id="musicStatus" style="color:#fff5d1">La música empieza al entrar al club.</small></div></section>
 <section class="grid">
 <article class="card"><span class="eyebrow">💡 COMPARTE UNA IDEA</span><h2>¿Qué dulce quieres?</h2><p class="muted">Escribe tu nombre o apodo y el dulce que te gustaría ver.</p><form id="ideaForm" class="form"><input id="nickname" maxlength="24" placeholder="Tu nombre o apodo" required><input id="ideaText" maxlength="65" placeholder="Ej. gomitas enchiladas" required><button class="btn" type="submit">ENVIAR IDEA →</button></form><p id="ideaMsg" class="muted" aria-live="polite" style="margin-top:9px"></p></article>
 <article class="card"><span class="eyebrow">🏆 IDEAS QUE LLEGARON</span><h2>Ya están aquí</h2><p class="muted">Productos que el administrador ya consiguió. Algunos nacieron de sus sugerencias y otros son nuevas sorpresas.</p><div id="products" class="products"><div class="empty">Cargando dulces…</div></div></article>
@@ -38,14 +38,14 @@ function msg(id,t){$(id).textContent=t}
 async function boot(){try{await signInAnonymously(auth)}catch(e){msg("ideaMsg","No se pudo conectar. Revisa la conexión.")}}
 onAuthStateChanged(auth,u=>{user=u;if(u&&u.uid===ADMIN_UID){isAdmin=true;$("adminPanel").classList.remove("hidden")}});
 const playlist=[
-{title:"FRANCIA",artist:"Tito Double P",file:"FRANCIA - Tito Double P (Lyric Video)"},
-{title:"Cansada",artist:"Víctor Mendívil & Victoria Mendívil",file:"Victor Mendivil, Victoria Mendivil - Cansada (Visualizer)"},
-{title:"4x4",artist:"Omar Camacho, Ángel Almaguer, Víctor Mendívil y $HUPE",file:"4x4 - Omar Camacho, Angel Almaguer, Victor Mendivil y $HUPE (Visualizer oficial)"},
-{title:"El Lokerón",artist:"Tito Double P",file:"El Lokeron (Video Oficial) - Tito Double P"},
-{title:"Suzuki",artist:"Fuerza Regida",file:"Fuerza Regida - Suzuki (Lyrics Letra)"},
-{title:"Madres Buscadoras",artist:"Víctor Mendiablo",file:"Madres Buscadoras-victor mendiablo"},
-{title:"2+2 (Dos Más Dos)",artist:"Omar Camacho & Víctor Mendívil",file:"Omar Camacho, Victor Mendivil - 2+2 (Dos Más Dos)"},
-{title:"GOET",artist:"Víctor Mendívil",file:"VICTOR MENDIVIL - GOET (VISUALIZER)"}
+{title:"FRANCIA",artist:"Tito Double P",file:"FRANCIA - Tito Double P (Lyric Video).mp4"},
+{title:"Cansada",artist:"Víctor Mendívil & Victoria Mendívil",file:"Victor Mendivil, Victoria Mendivil - Cansada (Visualizer).mp4"},
+{title:"4x4",artist:"Omar Camacho, Ángel Almaguer, Víctor Mendívil y $HUPE",file:"4x4 - Omar Camacho, Angel Almaguer, Victor Mendivil y $HUPE (Visualizer oficial).mp4"},
+{title:"El Lokerón",artist:"Tito Double P",file:"El Lokeron (Video Oficial) - Tito Double P.mp4"},
+{title:"Suzuki",artist:"Fuerza Regida",file:"Fuerza Regida - Suzuki (Lyrics Letra).mp4"},
+{title:"Madres Buscadoras",artist:"Víctor Mendiablo",file:"Madres Buscadoras-victor mendiablo.mp4"},
+{title:"2+2 (Dos Más Dos)",artist:"Omar Camacho & Víctor Mendívil",file:"Omar Camacho, Victor Mendivil - 2+2 (Dos Más Dos).mp4"},
+{title:"GOET",artist:"Víctor Mendívil",file:"VICTOR MENDIVIL - GOET (VISUALIZER).mp4"}
 ];
 let songIndex=0;
 function playSong(i){songIndex=(i+playlist.length)%playlist.length;const t=playlist[songIndex];$("songTitle").textContent=t.title+" · "+t.artist;$("music").src=encodeURI(t.file);$("musicStatus").textContent="Pista "+(songIndex+1)+" de "+playlist.length;const p=$("music").play();if(p)p.catch(()=>{$("musicStatus").textContent="Toca reproducir en el control para escuchar esta pista."})}
