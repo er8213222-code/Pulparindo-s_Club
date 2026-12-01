@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffd21c"><meta name="description" content="Centro de ideas: propone, vota y descubre los dulces que llegan gracias a ustedes.">
-<title>Centro de Ideas | Pulparindo's Club</title>
+<meta name="theme-color" content="#ffd21c"><title>Centro de Ideas | Dulzmo's Club</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -11,10 +11,10 @@
 </style>
 </head>
 <body>
-<section id="welcome" class="welcome"><div class="welcome-box"><div class="brand">PULPARINDO'S <b>CLUB</b></div><h1>¡QUÉ BUENO QUE VINISTE!</h1><p>Este espacio lo construimos entre todos. Propón, vota y descubre los dulces que llegan al club.</p><button id="enterBtn" class="enter-btn">ENTRAR →</button><p id="welcomeMsg" style="font-size:10px;margin:12px 0 0"></p></div></section>
-<header class="top"><div class="brand">PULPARINDO'S <b>CLUB</b></div><span style="font:800 10px Nunito;color:#6b4d12">CENTRO DE IDEAS</span></header>
+<section id="welcome" class="welcome"><div class="welcome-box"><div class="brand">DULZMO'S <b>CLUB</b></div><h1>¡QUÉ BUENO QUE VINISTE!</h1><p>Este es el Centro de Ideas de Dulzmo's Club. Sugiere dulces, vota y descubre cuáles llegan.</p><button id="enterBtn" class="enter-btn">ENTRAR →</button><p id="welcomeMsg" style="font-size:10px;margin:12px 0 0"></p></div></section>
+<header class="top"><div class="brand">DULZMO'S <b>CLUB</b></div><span style="font:800 10px Nunito;color:#6b4d12">CENTRO DE IDEAS</span></header>
 <main>
-<section class="hero"><span class="eyebrow">TU VOZ TAMBIÉN CUENTA</span><h1>CENTRO DE IDEAS</h1><p>Propón el próximo dulce, vota por tus favoritos y descubre cuáles llegaron gracias a ustedes.</p></section>
+<section class="hero"><span class="eyebrow">DULZMO’S CLUB · COMUNIDAD</span><h1>CENTRO DE IDEAS</h1><p>Propón dulces, vota por tus favoritos y descubre cuáles llegaron gracias a ustedes.</p><div class="music"><b id="songTitle">Música de Dulzmo’s Club</b><button id="prevSong" type="button">ANTERIOR</button><button id="nextSong" type="button">SIGUIENTE</button><audio id="music" controls preload="none" style="width:min(360px,100%)"></audio><small id="musicStatus" style="color:#fff5d1">La música empieza al entrar al club.</small></div></section>
 <section class="grid">
 <article class="card"><span class="eyebrow">💡 COMPARTE UNA IDEA</span><h2>¿Qué dulce quieres?</h2><p class="muted">Escribe tu nombre o apodo y el dulce que te gustaría ver.</p><form id="ideaForm" class="form"><input id="nickname" maxlength="24" placeholder="Tu nombre o apodo" required><input id="ideaText" maxlength="65" placeholder="Ej. gomitas enchiladas" required><button class="btn" type="submit">ENVIAR IDEA →</button></form><p id="ideaMsg" class="muted" aria-live="polite" style="margin-top:9px"></p></article>
 <article class="card"><span class="eyebrow">🏆 IDEAS QUE LLEGARON</span><h2>Ya están aquí</h2><p class="muted">Productos que el administrador ya consiguió. Algunos nacieron de sus sugerencias y otros son nuevas sorpresas.</p><div id="products" class="products"><div class="empty">Cargando dulces…</div></div></article>
@@ -23,8 +23,8 @@
 <section id="ideas" class="ideas"><div class="empty">Conectando con el Centro de Ideas…</div></section>
 <section id="adminPanel" class="admin hidden"><h2>Panel de administración</h2><p class="muted">Aprueba ideas, pásalas a votación y registra los dulces que ya compraste.</p><div id="adminIdeas" class="admin-list"></div><h3 style="font:800 18px 'Baloo 2';margin:18px 0 4px">Agregar dulce comprado</h3><form id="productForm"><input id="newProduct" maxlength="60" placeholder="Nombre del dulce" required><input id="productNote" maxlength="80" placeholder="Nota opcional: sugerido por clientes"><button class="btn dark" type="submit">PUBLICAR DULCE +</button></form><button id="logout" class="btn dark">CERRAR SESIÓN ADMIN</button><p id="adminMsg" class="muted"></p></section>
 </main>
-<footer>PULPARINDO'S CLUB · LAS IDEAS DE USTEDES TAMBIÉN CUENTAN <button id="adminOpen" class="admin-secret" aria-label="Acceso privado">·</button></footer>
-<audio id="music" loop preload="none" src="./audio.mp3"></audio>
+<footer>DULZMO'S CLUB · LAS IDEAS DE USTEDES TAMBIÉN CUENTAN · Créditos de intérpretes: Víctor Mendívil, Tito Double P, Fuerza Regida, Omar Camacho, Ángel Almaguer, Victoria Mendívil y colaboradores. <button id="adminOpen" class="admin-secret" aria-label="Acceso privado">·</button></footer>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInAnonymously,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -37,7 +37,22 @@ const clean=s=>String(s||"").trim().replace(/[<>]/g,"").slice(0,65);
 function msg(id,t){$(id).textContent=t}
 async function boot(){try{await signInAnonymously(auth)}catch(e){msg("ideaMsg","No se pudo conectar. Revisa la conexión.")}}
 onAuthStateChanged(auth,u=>{user=u;if(u&&u.uid===ADMIN_UID){isAdmin=true;$("adminPanel").classList.remove("hidden")}});
-$("enterBtn").onclick=async()=>{$("welcome").classList.add("hidden");try{await $("music").play()}catch{$("welcomeMsg").textContent="Bienvenido. La música estará disponible cuando se agregue una pista autorizada."}};
+const playlist=[
+{title:"FRANCIA",artist:"Tito Double P",file:"FRANCIA - Tito Double P (Lyric Video)"},
+{title:"Cansada",artist:"Víctor Mendívil & Victoria Mendívil",file:"Victor Mendivil, Victoria Mendivil - Cansada (Visualizer)"},
+{title:"4x4",artist:"Omar Camacho, Ángel Almaguer, Víctor Mendívil y $HUPE",file:"4x4 - Omar Camacho, Angel Almaguer, Victor Mendivil y $HUPE (Visualizer oficial)"},
+{title:"El Lokerón",artist:"Tito Double P",file:"El Lokeron (Video Oficial) - Tito Double P"},
+{title:"Suzuki",artist:"Fuerza Regida",file:"Fuerza Regida - Suzuki (Lyrics Letra)"},
+{title:"Madres Buscadoras",artist:"Víctor Mendiablo",file:"Madres Buscadoras-victor mendiablo"},
+{title:"2+2 (Dos Más Dos)",artist:"Omar Camacho & Víctor Mendívil",file:"Omar Camacho, Victor Mendivil - 2+2 (Dos Más Dos)"},
+{title:"GOET",artist:"Víctor Mendívil",file:"VICTOR MENDIVIL - GOET (VISUALIZER)"}
+];
+let songIndex=0;
+function playSong(i){songIndex=(i+playlist.length)%playlist.length;const t=playlist[songIndex];$("songTitle").textContent=t.title+" · "+t.artist;$("music").src=encodeURI(t.file);$("musicStatus").textContent="Pista "+(songIndex+1)+" de "+playlist.length;const p=$("music").play();if(p)p.catch(()=>{$("musicStatus").textContent="Toca reproducir en el control para escuchar esta pista."})}
+$("prevSong").onclick=()=>playSong(songIndex-1);
+$("nextSong").onclick=()=>playSong(songIndex+1);
+$("music").addEventListener("ended",()=>playSong(songIndex+1));
+$("enterBtn").onclick=()=>{$("welcome").classList.add("hidden");playSong(0)};
 $("ideaForm").onsubmit=async e=>{e.preventDefault();const name=clean($("nickname").value),idea=clean($("ideaText").value);if(name.length<2||idea.length<2){msg("ideaMsg","Escribe un nombre o apodo y una idea.");return}try{await addDoc(collection(db,"ideas"),{nombre:name,idea,estado:"pendiente",uid:user.uid,creadoEn:serverTimestamp()});$("ideaText").value="";msg("ideaMsg","¡Idea enviada! Ya aparece en el centro para que todos la vean.")}catch(err){msg("ideaMsg","No se pudo enviar. Publica las reglas de Firestore actualizadas y vuelve a intentar.")}};
 function renderIdeas(){const box=$("ideas");box.replaceChildren();let list=ideas.filter(x=>filter==="all"||filter==="approved"&&x.estado==="aprobada"||filter==="pending"&&x.estado==="pendiente"||filter==="voting"&&x.estado==="votacion");if(!list.length){box.innerHTML='<div class="empty">Todavía no hay ideas en esta sección. ¡Sé el primero en proponer una!</div>';return}list.sort((a,b)=>(b.votos||0)-(a.votos||0));list.forEach(x=>{const el=document.createElement("article");el.className="idea";const top=document.createElement("div");top.className="idea-top";const title=document.createElement("strong");title.textContent=x.idea;const pill=document.createElement("span");pill.className="pill "+(x.estado==="aprobada"?"ok":"wait");pill.textContent=x.estado==="aprobada"?"APROBADA":x.estado==="votacion"?"EN VOTACIÓN":"EN REVISIÓN";top.append(title,pill);const by=document.createElement("p");by.className="by";by.textContent="Sugerido por "+x.nombre;const foot=document.createElement("div");foot.className="idea-top";const count=document.createElement("span");count.className="count";count.textContent=(x.votos||0)+" votos";foot.append(count);if(x.estado==="votacion"){const b=document.createElement("button");b.className="vote";b.textContent=votes.has(x.id)?"VOTO REGISTRADO":"VOTAR";b.disabled=votes.has(x.id);b.onclick=()=>vote(x);foot.append(b)}el.append(top,by,foot);box.append(el)})}
 async function vote(x){if(!user)return;try{const id=x.id+"_"+user.uid;const ref=doc(db,"ideasVotos",id);const snap=await getDoc(ref);if(snap.exists()){votes.add(x.id);renderIdeas();return}await setDoc(ref,{ideaId:x.id,uid:user.uid,nombre:localStorage.getItem("ideasNick")||"Cliente",creadoEn:serverTimestamp()});votes.add(x.id);renderIdeas()}catch(e){alert("No se pudo registrar el voto. Revisa las reglas de Firestore.")}}
