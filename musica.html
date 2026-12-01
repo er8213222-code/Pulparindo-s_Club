@@ -26,14 +26,14 @@
 </main>
 <script>
 const playlist=[
- {title:"FRANCIA",artist:"Tito Double P",file:"audio/01-francia.mp3"},
- {title:"Cansada",artist:"Víctor Mendívil & Victoria Mendívil",file:"audio/02-cansada.mp3"},
- {title:"4x4",artist:"Omar Camacho, Ángel Almaguer, Víctor Mendívil, $HUPE",file:"audio/03-4x4.mp3"},
- {title:"El Lokerón",artist:"Tito Double P",file:"audio/04-el-lokeron.mp3"},
- {title:"Suzuki",artist:"Fuerza Regida",file:"audio/05-suzuki.mp4"},
- {title:"Madres Buscadoras",artist:"Víctor Mendiablo",file:null},
- {title:"2+2 (Dos Más Dos)",artist:"Omar Camacho & Víctor Mendívil",file:null},
- {title:"GOET",artist:"Víctor Mendívil",file:"audio/08-goet.mp3"}
+ {title:"FRANCIA",artist:"Tito Double P",file:"FRANCIA - Tito Double P (Lyric Video)"},
+ {title:"Cansada",artist:"Víctor Mendívil & Victoria Mendívil",file:"Victor Mendivil, Victoria Mendivil - Cansada (Visualizer)"},
+ {title:"4x4",artist:"Omar Camacho, Ángel Almaguer, Víctor Mendívil, $HUPE",file:"4x4 - Omar Camacho, Angel Almaguer, Victor Mendivil y $HUPE (Visualizer oficial)"},
+ {title:"El Lokerón",artist:"Tito Double P",file:"El Lokeron (Video Oficial) - Tito Double P"},
+ {title:"Suzuki",artist:"Fuerza Regida",file:"Fuerza Regida - Suzuki (Lyrics Letra)"},
+ {title:"Madres Buscadoras",artist:"Víctor Mendiablo",file:"Madres Buscadoras-victor mendiablo"},
+ {title:"2+2 (Dos Más Dos)",artist:"Omar Camacho & Víctor Mendívil",file:"Omar Camacho, Victor Mendivil - 2+2 (Dos Más Dos)"},
+ {title:"GOET",artist:"Víctor Mendívil",file:"VICTOR MENDIVIL - GOET (VISUALIZER)"}
 ];
 const $=id=>document.getElementById(id);let index=0;
 playlist.forEach((t,i)=>{const li=document.createElement("li");const name=document.createElement("span");name.textContent=(i+1)+". "+t.title;const artist=document.createElement("small");artist.textContent=t.artist;li.append(name,artist);$("tracks").append(li)});
