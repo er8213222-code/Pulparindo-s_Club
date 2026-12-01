@@ -53,7 +53,7 @@ service cloud.firestore {
         && request.resource.data.creadoEn == request.time;
       allow update, delete: if isAdmin();
     }
-    match /ideasVotos/{voteId} {
+    match /ideasProductos/{productId} { allow read: if true; allow create, update, delete: if isAdmin(); }\n    match /ideasVotos/{voteId} {
       allow read: if true;
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(["ideaId","uid","nombre","creadoEn"])
